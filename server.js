@@ -6,7 +6,6 @@ require("dotenv").config();
 
 const allowedOrigins = [
   "https://https://tubatuguide.npmpt.com",
-  "https://www.thetubatuguide.npmpt.com",
   "https://the-tubatu-guide.netlify.app",
   "http://localhost:5500",
   "http://127.0.0.1:5500"
