@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex"/>
+  <title>The TUBATU Guide · PERFECT STORM</title>
+  <link rel="stylesheet" href="STORM-AUTH.css" />
+</head>
+<body class="storm-body">
+  <div class="page-video-bg" aria-hidden="true">
+    <video
+      id="bgVideo"
+      class="page-bg-video"
+      src="Video.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+    ></video>
+    <div class="page-video-scrim"></div>
+  </div>
+
+  <audio
+    id="bgMusic"
+    src="angel_bite.mp3"
+    loop
+    preload="auto"
+  ></audio>
+
+  <div class="storm-page">
+    <!-- Full PERFECT STORM Cover Showcase -->
+    <header class="storm-cover" aria-label="PERFECT STORM Cover">
+      <p class="storm-kicker">9TH MINI ALBUM · NOV 16, 2026</p>
+    
+      <div class="storm-art-frame">
+        <img
+          src="storm-cover.png"
+          alt="PERFECT STORM album cover hurricane vortex"
+          class="storm-cover-img"
+          onerror="this.classList.add('is-missing');"
+        />
+        <div class="storm-hurricane-fallback" aria-hidden="true"></div>
+        <div class="storm-center-x" aria-hidden="true"></div>
+      </div>
+
+      <div class="storm-wordmark">+OMORROW <span class="storm-x-accent">×</span> +OGETHER</div>
+      <h1 class="storm-title">PERFECT STORM</h1>
+      <p class="fanmade">This is a fanmade site and is not affiliated with TOMORROW X TOGETHER/BIGHIT MUSIC/HYBE.</p>
+    </header>
+
+    <!-- Group Overview + Login / Sign Up -->
+    <div class="front-grid">
+      <section class="overview-card" aria-label="Group Overview">
+        <div class="card-tag">The TUBATU GUIDE · GROUP OVERVIEW</div>
+        <h2>TOMORROW X TOGETHER</h2>
+        <p class="overview-copy">
+          Five voices, one shared orbit: <strong>Soobin</strong>, <strong>Yeonjun</strong>,
+          <strong>Beomgyu</strong>, <strong>Taehyun</strong>, and <strong>Hueningkai</strong>, forming
+          <strong>TOMORROW X TOGETHER</strong> under BIGHIT MUSIC. Across shifting eras, hidden
+          threads, and sharp contrasts between fairytale warmth and rawer edges, their story keeps
+          pulling listeners deeper, leading straight into the turbulence of <em>Perfect Storm</em> and
+          its lead track <strong>"Angel Bite"</strong>. Step inside to trace the eras, meet the five
+          members up close, and piece together the rest of the discography yourself.
+        </p>
+
+        <div class="stat-row">
+          <div class="stat-item">
+            <strong>5</strong>
+            <span>Members</span>
+          </div>
+          <div class="stat-item">
+            <strong>2019</strong>
+            <span>Debut</span>
+          </div>
+          <div class="stat-item">
+            <strong>9th EP</strong>
+            <span>Perfect Storm</span>
+          </div>
+        </div>
+
+        <div class="links-block">
+          <h3>Official &amp; Reference Links</h3>
+          <ul>
+            <li>
+              <a href="https://ibighit.com/en/txt/discography/detail/perfectstorm" target="_blank" rel="noopener noreferrer">
+                BIGHIT MUSIC — PERFECT STORM
+              </a>
+            </li>
+            <li>
+              <a href="https://weverse.io/txt/notice/40096" target="_blank" rel="noopener noreferrer">
+                Weverse — PERFECT STORM Notice
+              </a>
+            </li>
+            <li>
+              <a href="https://en.wikipedia.org/wiki/Perfect_Storm_(EP)" target="_blank" rel="noopener noreferrer">
+                Wikipedia — Perfect Storm (EP)
+              </a>
+            </li>
+            <li>
+              <a href="https://en.wikipedia.org/wiki/Tomorrow_X_Together_discography" target="_blank" rel="noopener noreferrer">
+                Wikipedia — TXT Discography
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/@TXT_bighit" target="_blank" rel="noopener noreferrer">
+                TXT Official YouTube Channel
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <main class="auth-card" id="authCard">
+        <div class="auth-header">
+          <div class="txt-mark" aria-hidden="true">
+            <span class="mark-plus">+</span>
+            <span class="mark-x">×</span>
+            <span class="mark-plus">+</span>
+          </div>
+          <h2 id="formTitle">Welcome Back</h2>
+          <p id="formSubtitle">Log in or sign up to enter TXT Guide</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-mode="login" role="tab" aria-selected="true">Log In</button>
+          <button type="button" class="auth-tab" data-mode="signup" role="tab" aria-selected="false">Sign Up</button>
+        </div>
+
+       <form id="authForm" novalidate>
+          <div class="form-group signup-only" id="handleFieldGroup" data-signup-only hidden>
+            <label for="handleInput">MOA Handle</label>
+            <input
+              type="text"
+              id="handleInput"
+              name="handle"
+              maxlength="24"
+              placeholder="e.g. StarlightMOA"
+              autocomplete="nickname"
+            />
+            <p class="field-error" id="handleError" role="alert" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="text"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <p class="field-error" id="emailError" role="alert" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                class="password-eye-btn"
+                aria-label="Show password"
+                title="Show password"
+              >
+                
+              </button>
+            </div>
+            <p class="field-error" id="passwordError" role="alert" hidden></p>
+          </div>
+
+          <button type="submit" class="auth-submit-btn" id="authSubmitBtn">Log In</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- 0:00 - 0:12 Inspired Star Burst Transition Overlay -->
+  <div class="anim-overlay" id="animOverlay" aria-hidden="true">
+    <div class="phase-sky">
+      <div class="cross-stage">
+        <div class="l-white"></div>
+        <div class="center-x"></div>
+        <div class="l-yellow"></div>
+      </div>
+      <div class="sky-caption">CONNECTING TO The TUBATU GUIDE</div>
+    </div>
+
+    <div class="phase-stars">
+      <div class="void-plus"></div>
+
+      <div class="star-cluster">
+        <svg class="sparkle star-left" viewBox="0 0 100 100">
+          <path fill="#ffd426" d="M50 4 C54 34, 66 46, 96 50 C66 54, 54 66, 50 96 C46 66, 34 54, 4 50 C34 46, 46 34, 50 4 Z" />
+        </svg>
+
+        <svg class="sparkle burst-green" viewBox="0 0 100 100">
+          <path fill="#19e69b" d="M50 2 C55 32, 68 45, 98 50 C68 55, 55 68, 50 98 C45 68, 32 55, 2 50 C32 45, 45 32, 50 2 Z" />
+        </svg>
+
+        <svg class="sparkle star-right" viewBox="0 0 100 100">
+          <path fill="#38c6ff" d="M50 4 C54 34, 66 46, 96 50 C66 54, 54 66, 50 96 C46 66, 34 54, 4 50 C34 46, 46 34, 50 4 Z" />
+        </svg>
+      </div>
+
+      <div class="status-banner">
+        <h2 id="bannerTitle">Logged In</h2>
+        <p id="bannerSubtitle">Opening The TUBATU Guide Dashboard...</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="plain-footer" aria-label="Official Socials, Copyright, and Contact">
+    <p class="footer-line">
+      <strong>Official Group SNS:</strong>
+      <a href="https://txt.ibighit.com" target="_blank" rel="noopener noreferrer">Official Site</a> ·
+      <a href="https://x.com/TXT_bighit" target="_blank" rel="noopener noreferrer">X (@TXT_bighit)</a> ·
+      <a href="https://x.com/TXT_members" target="_blank" rel="noopener noreferrer">X (@TXT_members)</a> ·
+      <a href="https://www.instagram.com/txt_bighit" target="_blank" rel="noopener noreferrer">Instagram</a> ·
+      <a href="https://www.tiktok.com/@txt.bighitent" target="_blank" rel="noopener noreferrer">TikTok</a> ·
+      <a href="https://weverse.io/txt" target="_blank" rel="noopener noreferrer">Weverse</a> ·
+      <a href="https://www.youtube.com/@TXT_bighit" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </p>
+
+    <p class="footer-line">
+      <strong>Members Instagram:</strong>
+      <a href="https://www.instagram.com/page.soobin" target="_blank" rel="noopener noreferrer">Soobin (@page.soobin)</a> ·
+      <a href="https://www.instagram.com/yawnzzn" target="_blank" rel="noopener noreferrer">Yeonjun (@yawnzzn)</a> ·
+      <a href="https://www.instagram.com/bamgyuuuu" target="_blank" rel="noopener noreferrer">Beomgyu (@bamgyuuuu)</a> ·
+      <a href="https://www.instagram.com/you.th" target="_blank" rel="noopener noreferrer">Taehyun (@you.th)</a> ·
+      <a href="https://www.instagram.com/kaikamal_" target="_blank" rel="noopener noreferrer">Hueningkai (@kaikamal)</a>
+    </p>
+
+    <p class="footer-line">
+      <strong>Background Video and Music Credit:</strong>
+      <a href="https://www.tiktok.com/@blurdisk?_r=1&_t=ZS-9BxxaUZe8wu" target="_blank" rel="noopener noreferrer"> · @blurdisk (TikTok, Video)</a>
+      <a href="https://youtu.be/M9G4guYg-i8?si=WF8xivht2P6Jw505" target="_blank" rel="noopener noreferrer"> · Angel Bite (Youtube, Music)</a>
+    </p>
+
+    <p class="footer-line footer-disclaimer">
+      <strong>Disclaimer &amp; Credits:</strong> Fan-made guide created for informational and portfolio purposes only. All artist photos, album covers, logos, songs, and trademarks belong to <strong>BIGHIT MUSIC / HYBE</strong> and <strong>TOMORROW X TOGETHER</strong>. Background video credit: <strong>@blurdisk</strong> (TikTok). No copyright infringement intended.
+    </p>
+
+    <p class="footer-line footer-contact">
+      <strong>Contact / Inquiries:</strong>
+      <a href="mailto:ravelle.sylvia7@gmail.com">ravelle.sylvia7@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- Quick Scroll Up & Down Controls -->
+  <div class="scroll-jump-controls" aria-label="Page Scroll and Audio Controls">
+    <button type="button" id="scrollTopBtn" class="scroll-jump-btn" title="Scroll to top" aria-label="Scroll to top">
+      ↑
+    </button>
+    <button type="button" id="scrollBottomBtn" class="scroll-jump-btn" title="Scroll to bottom" aria-label="Scroll to bottom">
+      ↓
+    </button>
+  </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://koqfedzircvfnrpwmane.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_7H2eKAwaaq5tI8jFjO1S8Q_qFqmfIt_";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  </script>
+  <script src="STORM_AUTH.js"></script>
+</body>
+</html>

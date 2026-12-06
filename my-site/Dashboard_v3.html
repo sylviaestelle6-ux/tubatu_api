@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>The TUBATU Guide · Member Showcase</title>
+  <link rel="stylesheet" href="dashBoard_v2.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24'>×</text></svg>" />
+</head>
+<body class="storm-dash-body" data-page="members">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+        <line x1="12" y1="12" x2="36" y2="36" stroke="#ffffff" stroke-width="4" />
+        <line x1="36" y1="12" x2="12" y2="36" stroke="#ffffff" stroke-width="4" />
+      </svg>
+      <strong>The TUBATU GUIDE · PERFECT STORM</strong>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Dashboard Navigation">
+      <a href="Dashboard_v3.html" class="nav-tab active">Members</a>
+      <a href="discog_v2.html" class="nav-tab">Songs &amp; Albums</a>
+      <a href="trivia.html" class="nav-tab">Trivia &amp; Puzzles</a>
+      <input
+        type="search"
+        id="globalNavSearch"
+        class="nav-trivia-search"
+        placeholder="Search member, song, or trivia..."
+        aria-label="Search members, songs, albums, or trivia"
+      />
+    </nav>
+
+    <div class="topbar-actions">
+      <span class="user-chip" id="userChip">Guest MOA</span>
+      <button type="button" class="ghost-btn" onclick="document.getElementById('logoutModal').hidden = false;">
+        Back to Cover
+      </button>
+    </div>
+  </header>
+
+  <main class="dash-main broad-main">
+    <!-- Full-Page Group Photo Banner -->
+    <section class="hero-group-banner hero-full" aria-label="TXT Group Photo">
+      <img
+        src="members/group.storm.jpg"
+        alt="TOMORROW X TOGETHER group photo"
+        onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';"
+      />
+      <div class="hero-fallback" id="heroFallback">
+        <span>+OMORROW × +OGETHER — ADD members/group.storm.jpg FOR LARGE GROUP BANNER</span>
+      </div>
+      <div class="hero-overlay">
+        <p class="hero-eyebrow">PERFECT STORM · BIGHIT MUSIC</p>
+        <h1>TOMORROW X TOGETHER</h1>
+        <p>Click any member below to inspect their profile, or go to Songs &amp; Albums or Trivia.</p>
+      </div>
+    </section>
+
+    <!-- Member Showcase -->
+    <section class="panel" id="membersSection">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">MEMBER SHOWCASE</p>
+          <h2>Select a Member</h2>
+        </div>
+        <div class="slide-controls">
+          <button type="button" id="closeSplitBtn" class="nav-btn" hidden>All Members</button>
+          <button type="button" id="prevSlideBtn" class="nav-btn">← Prev</button>
+          <span id="slideCounter">Select a member</span>
+          <button type="button" id="nextSlideBtn" class="nav-btn">Next →</button>
+        </div>
+      </div>
+
+      <div class="member-thumb-row" id="memberThumbRow"></div>
+
+      <article class="split-showcase" id="splitShowcase" aria-live="polite">
+        <div class="split-photo-pane" id="splitPhotoPane"></div>
+        <div class="split-info-pane" id="splitInfoPane"></div>
+      </article>
+    </section>
+
+    <!-- Comsec: MOA Lounge -->
+    <section class="panel moa-lounge" aria-label="MOA Discussion Board">
+      <div class="lounge-top">
+        <div>
+          <span class="card-tag">MOA LOUNGE · LIVE DISCUSSION</span>
+          <h2>Theories &amp; Fan Chat</h2>
+          <p class="reminder">Please ensure all comments remain respectful to support a secure and disciplined communication environment.</p>
+        </div>
+        <span class="lounge-user-pill" id="loungeHandleBadge">MOA: Guest</span>
+      </div>
+
+      <form id="moaCommentForm" class="lounge-form">
+        <div class="lounge-row">
+          <select id="moaCommentTopic" aria-label="Discussion Topic">
+            <option value="General">General Chat</option>
+            <option value="Perfect Storm">Perfect Storm / Angel Bite</option>
+            <option value="Lore & Theories">Lore &amp; Theories</option>
+            <option value="Members">Members</option>
+            <option value="Trivia, Quiz & Facts">Trivia, Quiz &amp; Facts</option>
+          </select>
+          <select id="moaCommentSubtag" aria-label="Trivia Subtag" hidden>
+            <option value="Trivia">Trivia</option>
+            <option value="Quiz">Quiz</option>
+            <option value="Fun Fact">Fun Fact</option>
+          </select>
+            <span id="moaCharCount" class="lounge-count">0 / 300</span>
+          </div>
+
+        <textarea
+          id="moaCommentBody"
+          rows="3"
+          maxlength="300"
+          placeholder="Drop your thoughts on Perfect Storm, eras, or theories..."
+          required
+        ></textarea>
+
+        <button type="submit" id="moaCommentSubmit" class="lounge-submit">Post Comment</button>
+      </form>
+
+      <div id="moaCommentsList" class="lounge-feed">
+        <p class="lounge-status">Loading discussions...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="plain-footer" aria-label="Official Socials, Copyright, and Contact">
+    <p class="footer-line">
+      <strong>Official Group SNS:</strong>
+      <a href="https://txt.ibighit.com" target="_blank" rel="noopener noreferrer">Official Site</a> ·
+      <a href="https://x.com/TXT_bighit" target="_blank" rel="noopener noreferrer">X (@TXT_bighit)</a> ·
+      <a href="https://x.com/TXT_members" target="_blank" rel="noopener noreferrer">X (@TXT_members)</a> ·
+      <a href="https://www.instagram.com/txt_bighit" target="_blank" rel="noopener noreferrer">Instagram</a> ·
+      <a href="https://www.tiktok.com/@txt.bighitent" target="_blank" rel="noopener noreferrer">TikTok</a> ·
+      <a href="https://weverse.io/txt" target="_blank" rel="noopener noreferrer">Weverse</a> ·
+      <a href="https://www.youtube.com/@TXT_bighit" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </p>
+    <p class="footer-line">
+      <strong>Members Instagram:</strong>
+      <a href="https://www.instagram.com/page.soobin" target="_blank" rel="noopener noreferrer">Soobin (@page.soobin)</a> ·
+      <a href="https://www.instagram.com/yawnzzn" target="_blank" rel="noopener noreferrer">Yeonjun (@yawnzzn)</a> ·
+      <a href="https://www.instagram.com/bamgyuuuu" target="_blank" rel="noopener noreferrer">Beomgyu (@bamgyuuuu)</a> ·
+      <a href="https://www.instagram.com/you.th" target="_blank" rel="noopener noreferrer">Taehyun (@you.th)</a> ·
+      <a href="https://www.instagram.com/kaikamal_" target="_blank" rel="noopener noreferrer">Hueningkai (@kaikamal)</a>
+    </p>
+    <p class="footer-line footer-disclaimer">
+      <strong>Disclaimer &amp; Credits:</strong> Fan-made guide created for informational and portfolio purposes only. All artist photos, album covers, logos, songs, and trademarks belong to <strong>BIGHIT MUSIC / HYBE</strong> and <strong>TOMORROW X TOGETHER</strong>. No copyright infringement intended.
+    </p>
+    <p class="footer-line footer-contact">
+      <strong>Contact / Inquiries:</strong>
+      <a href="mailto:ravelle.sylvia7@gmail.com">ravelle.sylvia7@gmail.com</a>
+    </p>
+  </footer>
+
+  <!-- Modals & Scroll Controls -->
+  <div class="handle-modal-backdrop" id="handleModal" hidden onclick="if (event.target === this) this.hidden = true;">
+    <div class="handle-modal" role="dialog" aria-modal="true" aria-labelledby="handleModalTitle">
+      <h3 id="handleModalTitle">Edit MOA Handle</h3>
+      <p class="modal-sub">Choose the display handle used for your MOA Lounge posts.</p>
+      <form id="handleForm" class="handle-form">
+        <input type="text" id="handleInput" class="handle-input" maxlength="24" placeholder="Enter MOA handle..." required />
+        <div class="modal-actions">
+          <button type="button" class="modal-btn secondary" id="cancelHandleBtn" onclick="document.getElementById('handleModal').hidden = true;">Cancel</button>
+          <button type="submit" class="modal-btn primary">Save Handle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="handle-modal-backdrop" id="logoutModal" hidden onclick="if (event.target === this) this.hidden = true;">
+    <div class="handle-modal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle">
+      <h3 id="logoutModalTitle">Log out?</h3>
+      <p class="modal-sub">Are you sure you want to log out and return to the cover page?</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn secondary" onclick="document.getElementById('logoutModal').hidden = true;">Cancel</button>
+        <button type="button" class="modal-btn primary" id="confirmLogoutBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+ <div class="scroll-jump-controls" aria-label="Page Scroll Controls">
+    <button type="button" id="scrollTopBtn" class="scroll-jump-btn" title="Scroll to top" aria-label="Scroll to top">↑</button>
+    <button type="button" id="scrollBottomBtn" class="scroll-jump-btn" title="Scroll to bottom" aria-label="Scroll to bottom">↓</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://koqfedzircvfnrpwmane.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_7H2eKAwaaq5tI8jFjO1S8Q_qFqmfIt_";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  </script>
+  <script src="dashBoard_v2.js"></script>
+</body>
+</html>
