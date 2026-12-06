@@ -229,12 +229,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const CLIP_START = 0;
   const CLIP_END = null;
 
- if (bgMusic) {
+if (bgMusic) {
     bgMusic.preload = "auto";
     bgMusic.loop = true;
 
     const attemptAutoplay = async () => {
-      if (!bgMusic || !bgMusic.paused) return;
+      if (!bgMusic || !bgMusic.paused) return false;
       try {
         bgMusic.muted = false;
         bgMusic.volume = 0.45;
@@ -242,8 +242,22 @@ document.addEventListener("DOMContentLoaded", () => {
           bgMusic.currentTime = CLIP_START;
         }
         await bgMusic.play();
+        return !bgMusic.paused;
       } catch {
-        // Browsers may still block unmuted autoplay without user interaction on a new domain
+        return false;
+      }
+    };
+
+    const unlockOnFirstInteraction = async () => {
+      if (bgMusic.readyState === 0) {
+        bgMusic.load();
+      }
+      const played = await attemptAutoplay();
+      if (played || !bgMusic.paused) {
+        document.removeEventListener("touchstart", unlockOnFirstInteraction);
+        document.removeEventListener("pointerdown", unlockOnFirstInteraction);
+        document.removeEventListener("click", unlockOnFirstInteraction);
+        document.removeEventListener("keydown", unlockOnFirstInteraction);
       }
     };
 
@@ -252,8 +266,13 @@ document.addEventListener("DOMContentLoaded", () => {
     bgMusic.addEventListener("canplay", attemptAutoplay, { once: true });
     bgMusic.addEventListener("canplaythrough", attemptAutoplay, { once: true });
     window.addEventListener("load", attemptAutoplay, { once: true });
-  }
 
+    document.addEventListener("touchstart", unlockOnFirstInteraction, { passive: true });
+    document.addEventListener("pointerdown", unlockOnFirstInteraction, { passive: true });
+    document.addEventListener("click", unlockOnFirstInteraction);
+    document.addEventListener("keydown", unlockOnFirstInteraction);
+  }
+  
   // Quick Scroll Up & Down Controls
   const scrollTopBtn = document.getElementById("scrollTopBtn");
   const scrollBottomBtn = document.getElementById("scrollBottomBtn");
