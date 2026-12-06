@@ -248,27 +248,27 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  if (bgMusic && CLIP_END !== null) {
-    bgMusic.addEventListener("timeupdate", () => {
-      if (bgMusic.currentTime >= CLIP_END) {
-        bgMusic.currentTime = CLIP_START;
-      }
-    });
-  }
-
-  if (bgMusic) {
+if (bgMusic) {
+    bgMusic.load();
     startBgMusic();
     window.addEventListener("load", startBgMusic, { once: true });
 
     const unlockOnFirstInteraction = async () => {
-      document.removeEventListener("pointerdown", unlockOnFirstInteraction);
-      document.removeEventListener("keydown", unlockOnFirstInteraction);
-      if (bgMusic.paused || bgMusic.muted) {
-        await startBgMusic();
+      if (bgMusic.readyState === 0) {
+        bgMusic.load();
+      }
+      await startBgMusic();
+      if (!bgMusic.paused) {
+        document.removeEventListener("touchstart", unlockOnFirstInteraction);
+        document.removeEventListener("pointerdown", unlockOnFirstInteraction);
+        document.removeEventListener("click", unlockOnFirstInteraction);
+        document.removeEventListener("keydown", unlockOnFirstInteraction);
       }
     };
 
-    document.addEventListener("pointerdown", unlockOnFirstInteraction);
+    document.addEventListener("touchstart", unlockOnFirstInteraction, { passive: true });
+    document.addEventListener("pointerdown", unlockOnFirstInteraction, { passive: true });
+    document.addEventListener("click", unlockOnFirstInteraction);
     document.addEventListener("keydown", unlockOnFirstInteraction);
   }
 
