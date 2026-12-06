@@ -4,6 +4,26 @@ const { Pool } = require("pg");
 const bcrypt = require("bcryptjs");
 require("dotenv").config();
 
+const allowedOrigins = [
+  "https://https://tubatuguide.npmpt.com",
+  "https://www.thetubatuguide.npmpt.com",
+  "https://the-tubatu-guide.netlify.app",
+  "http://localhost:5500",
+  "http://127.0.0.1:5500"
+];
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true
+  })
+);
+
 const app = express();
 app.use(cors());
 app.use(express.json());
