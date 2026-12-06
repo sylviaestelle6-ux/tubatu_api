@@ -229,47 +229,29 @@ document.addEventListener("DOMContentLoaded", () => {
   const CLIP_START = 0;
   const CLIP_END = null;
 
-  if (bgVideo) {
-    bgVideo.muted = true;
-    bgVideo.play().catch(() => {});
-  }
+ if (bgMusic) {
+    bgMusic.preload = "auto";
+    bgMusic.loop = true;
 
-  async function startBgMusic() {
-    if (!bgMusic) return;
-    try {
-      bgMusic.muted = false;
-      bgMusic.volume = 0.45;
-      if (CLIP_START > 0 && bgMusic.currentTime < CLIP_START) {
-        bgMusic.currentTime = CLIP_START;
-      }
-      await bgMusic.play();
-    } catch {
-      // Browser blocked unmuted autoplay before user interaction
-    }
-  }
-
-if (bgMusic) {
-    bgMusic.load();
-    startBgMusic();
-    window.addEventListener("load", startBgMusic, { once: true });
-
-    const unlockOnFirstInteraction = async () => {
-      if (bgMusic.readyState === 0) {
-        bgMusic.load();
-      }
-      await startBgMusic();
-      if (!bgMusic.paused) {
-        document.removeEventListener("touchstart", unlockOnFirstInteraction);
-        document.removeEventListener("pointerdown", unlockOnFirstInteraction);
-        document.removeEventListener("click", unlockOnFirstInteraction);
-        document.removeEventListener("keydown", unlockOnFirstInteraction);
+    const attemptAutoplay = async () => {
+      if (!bgMusic || !bgMusic.paused) return;
+      try {
+        bgMusic.muted = false;
+        bgMusic.volume = 0.45;
+        if (CLIP_START > 0 && bgMusic.currentTime < CLIP_START) {
+          bgMusic.currentTime = CLIP_START;
+        }
+        await bgMusic.play();
+      } catch {
+        // Browsers may still block unmuted autoplay without user interaction on a new domain
       }
     };
 
-    document.addEventListener("touchstart", unlockOnFirstInteraction, { passive: true });
-    document.addEventListener("pointerdown", unlockOnFirstInteraction, { passive: true });
-    document.addEventListener("click", unlockOnFirstInteraction);
-    document.addEventListener("keydown", unlockOnFirstInteraction);
+    bgMusic.load();
+    attemptAutoplay();
+    bgMusic.addEventListener("canplay", attemptAutoplay, { once: true });
+    bgMusic.addEventListener("canplaythrough", attemptAutoplay, { once: true });
+    window.addEventListener("load", attemptAutoplay, { once: true });
   }
 
   // Quick Scroll Up & Down Controls
