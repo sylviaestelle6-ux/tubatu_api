@@ -260,17 +260,69 @@ img {
 .anim-overlay {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 9999;
   display: none;
   align-items: center;
   justify-content: center;
   background: var(--sky);
   overflow: hidden;
-  animation: overlayTotalFade 0.6s ease 11.4s forwards;
 }
 
 .anim-overlay.active {
   display: flex;
+  animation: overlayTotalFade 0.6s ease 11.4s forwards;
+}
+
+.anim-overlay.active .phase-sky {
+  animation: skyFadeOut 0.45s ease 5.65s forwards;
+}
+
+.anim-overlay.active .l-white {
+  animation:
+    lWhiteIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
+    splitLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 2.35s forwards;
+}
+
+.anim-overlay.active .l-yellow {
+  animation:
+    lYellowIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards,
+    splitRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) 2.35s forwards;
+}
+
+.anim-overlay.active .center-x {
+  animation: xAppear 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards;
+}
+
+.anim-overlay.active .txt-logo-lockup {
+  animation: logoLockupIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 3.1s forwards;
+}
+
+.anim-overlay.active .phase-stars {
+  animation:
+    starsBgIn 0.35s ease 5.8s forwards,
+    overlayExit 0.6s ease 11.4s forwards;
+}
+
+.anim-overlay.active .void-plus {
+  animation: voidPlusSeq 1.6s ease 6.05s forwards;
+}
+
+.anim-overlay.active .sparkle.burst-green {
+  animation:
+    greenBurst 1.25s cubic-bezier(0.16, 1, 0.3, 1) 7.45s forwards,
+    settleMiddle 0.75s cubic-bezier(0.22, 1, 0.36, 1) 8.85s forwards;
+}
+
+.anim-overlay.active .sparkle.star-left {
+  animation: starLeftIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 8.9s forwards;
+}
+
+.anim-overlay.active .sparkle.star-right {
+  animation: starRightIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 8.9s forwards;
+}
+
+.anim-overlay.active .status-banner {
+  animation: captionIn 0.65s ease 9.35s forwards;
 }
 
 .phase-sky {
@@ -281,7 +333,6 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  animation: skyFadeOut 0.45s ease 5.65s forwards;
 }
 
 .cross-stage {
@@ -298,9 +349,6 @@ img {
   width: 64px;
   height: 64px;
   opacity: 0;
-  animation:
-    lWhiteIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
-    splitLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 2.35s forwards;
 }
 
 .l-white::before,
@@ -319,9 +367,6 @@ img {
   width: 64px;
   height: 64px;
   opacity: 0;
-  animation:
-    lYellowIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards,
-    splitRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) 2.35s forwards;
 }
 
 .l-yellow::before,
@@ -340,7 +385,6 @@ img {
   width: 34px;
   height: 34px;
   opacity: 0;
-  animation: xAppear 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards;
 }
 
 .center-x::before,
@@ -367,7 +411,6 @@ img {
   align-items: center;
   gap: 8px;
   opacity: 0;
-  animation: logoLockupIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 3.1s forwards;
 }
 
 .txt-tri-marks {
@@ -379,13 +422,8 @@ img {
   line-height: 1;
 }
 
-.tri-white {
-  color: #ffffff;
-}
-
-.tri-yellow {
-  color: var(--yellow);
-}
+.tri-white { color: #ffffff; }
+.tri-yellow { color: var(--yellow); }
 
 .txt-full-wordmark {
   color: #ffffff;
@@ -403,9 +441,6 @@ img {
   align-items: center;
   justify-content: center;
   opacity: 0;
-  animation:
-    starsBgIn 0.35s ease 5.8s forwards,
-    overlayExit 0.6s ease 11.4s forwards;
 }
 
 .void-plus {
@@ -413,7 +448,6 @@ img {
   width: 32px;
   height: 32px;
   opacity: 0;
-  animation: voidPlusSeq 1.6s ease 6.05s forwards;
 }
 
 .void-plus::before,
@@ -449,17 +483,6 @@ img {
 .sparkle.burst-green {
   width: 118px;
   height: 118px;
-  animation:
-    greenBurst 1.25s cubic-bezier(0.16, 1, 0.3, 1) 7.45s forwards,
-    settleMiddle 0.75s cubic-bezier(0.22, 1, 0.36, 1) 8.85s forwards;
-}
-
-.sparkle.star-left {
-  animation: starLeftIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 8.9s forwards;
-}
-
-.sparkle.star-right {
-  animation: starRightIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 8.9s forwards;
 }
 
 .status-banner {
@@ -468,7 +491,6 @@ img {
   padding: 0 20px;
   text-align: center;
   opacity: 0;
-  animation: captionIn 0.65s ease 9.35s forwards;
 }
 
 .status-banner h2 {
@@ -482,6 +504,26 @@ img {
   font-size: 0.9rem;
   color: var(--storm-silver);
   margin-top: 6px;
+}
+
+.anim-overlay.active,
+.anim-overlay.active .phase-stars,
+.anim-overlay.active .status-banner {
+  animation-fill-mode: forwards !important;
+}
+
+.anim-overlay.active {
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.anim-overlay.active .phase-stars {
+  animation: starsBgIn 0.35s ease 5.8s forwards !important;
+}
+
+.anim-overlay.active .status-banner {
+  animation: captionIn 0.65s ease 9.35s forwards !important;
 }
 
 @keyframes lWhiteIn {

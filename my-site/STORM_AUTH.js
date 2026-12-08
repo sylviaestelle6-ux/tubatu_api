@@ -108,6 +108,31 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  function playSuccessTransition(handle, isSignup) {
+    if (bannerTitle) {
+      bannerTitle.textContent = isSignup
+        ? `Welcome, ${handle}`
+        : `Welcome back, ${handle}`;
+    }
+    if (bannerSubtitle) {
+      bannerSubtitle.textContent = "Opening The TUBATU Guide Dashboard...";
+    }
+
+    if (!animOverlay) {
+      window.location.href = "Dashboard_v3.html";
+      return;
+    }
+
+    animOverlay.classList.remove("active");
+    void animOverlay.offsetWidth;
+    animOverlay.classList.add("active");
+    animOverlay.setAttribute("aria-hidden", "false");
+
+    setTimeout(() => {
+      window.location.href = "Dashboard_v3.html";
+    }, 12000);
+  }
+
   if (authForm) {
     authForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -188,20 +213,15 @@ document.addEventListener("DOMContentLoaded", () => {
           throw new Error(data.error || "Authentication failed.");
         }
 
-        const finalHandle =
+          const finalHandle =
           data.moa_handle || rawHandle || email.split("@")[0] || "MOA";
         localStorage.setItem("txtGuideEmail", email);
         localStorage.setItem("txtGuideHandle", finalHandle);
 
-        if (bannerTitle) {
-          bannerTitle.textContent =
-            currentMode === "signup" ? "ACCOUNT CREATED" : "AUTHENTICATED";
-        }
-        if (bannerSubtitle) {
-          bannerSubtitle.textContent = `Welcome, ${finalHandle}`;
-        }
-
-        window.location.href = "Dashboard_v3.html";
+        playSuccessTransition(finalHandle, currentMode === "signup");
+        setTimeout(() => {
+      window.location.replace("Dashboard_v3.html");
+    }, 12000);
       } catch (err) {
         clearTimeout(timeoutId);
         const message =
@@ -272,33 +292,7 @@ if (bgMusic) {
     document.addEventListener("click", unlockOnFirstInteraction);
     document.addEventListener("keydown", unlockOnFirstInteraction);
   }
-  
-  const finalHandle =
-          data.moa_handle || rawHandle || email.split("@")[0] || "MOA";
-        localStorage.setItem("txtGuideEmail", email);
-        localStorage.setItem("txtGuideHandle", finalHandle);
 
-        if (bannerTitle) {
-          bannerTitle.textContent =
-            currentMode === "signup"
-              ? `Welcome, ${finalHandle}`
-              : `Welcome back, ${finalHandle}`;
-        }
-        if (bannerSubtitle) {
-          bannerSubtitle.textContent = "Opening The TUBATU Guide Dashboard...";
-        }
-
-        if (animOverlay) {
-          animOverlay.classList.remove("active");
-          void animOverlay.offsetWidth;
-          animOverlay.classList.add("active");
-          setTimeout(() => {
-            window.location.href = "Dashboard_v3.html";
-          }, 12000);
-        } else {
-          window.location.href = "Dashboard_v3.html";
-        }
-        
   // Quick Scroll Up & Down Controls
   const scrollTopBtn = document.getElementById("scrollTopBtn");
   const scrollBottomBtn = document.getElementById("scrollBottomBtn");
