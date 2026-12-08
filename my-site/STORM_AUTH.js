@@ -273,6 +273,32 @@ if (bgMusic) {
     document.addEventListener("keydown", unlockOnFirstInteraction);
   }
   
+  const finalHandle =
+          data.moa_handle || rawHandle || email.split("@")[0] || "MOA";
+        localStorage.setItem("txtGuideEmail", email);
+        localStorage.setItem("txtGuideHandle", finalHandle);
+
+        if (bannerTitle) {
+          bannerTitle.textContent =
+            currentMode === "signup"
+              ? `Welcome, ${finalHandle}`
+              : `Welcome back, ${finalHandle}`;
+        }
+        if (bannerSubtitle) {
+          bannerSubtitle.textContent = "Opening The TUBATU Guide Dashboard...";
+        }
+
+        if (animOverlay) {
+          animOverlay.classList.remove("active");
+          void animOverlay.offsetWidth;
+          animOverlay.classList.add("active");
+          setTimeout(() => {
+            window.location.href = "Dashboard_v3.html";
+          }, 12000);
+        } else {
+          window.location.href = "Dashboard_v3.html";
+        }
+        
   // Quick Scroll Up & Down Controls
   const scrollTopBtn = document.getElementById("scrollTopBtn");
   const scrollBottomBtn = document.getElementById("scrollBottomBtn");
