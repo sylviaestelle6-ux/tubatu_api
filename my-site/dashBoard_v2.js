@@ -26,7 +26,7 @@ if (confirmLogoutBtn) {
     localStorage.removeItem("txtGuideUser");
     localStorage.removeItem("txtGuideEmail");
 
-    window.location.href = "INDEX.html";
+    window.location.href = "index.html";
   });
 }
 
